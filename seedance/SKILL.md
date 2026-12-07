@@ -8,7 +8,7 @@ description: Make videos with Seedance 2.5 (ByteDance's video model) through Har
 `scripts/seedance.mjs` submits a task to Seedance 2.5 through HaryAI (Volcengine Ark format), waits for it and saves the mp4. It needs Node 18 or later. The key is the environment variable `HARYAI_KEY`, or else the file `~/.haryai/key`. If neither is there, tell the user to get one on https://haryai.com/en/dashboard and save it where you keep settings (so commands see `HARYAI_KEY`) or alone in `~/.haryai/key`; do not ask them to paste it into the chat.
 
 ```sh
-node <this skill>/scripts/seedance.mjs "<prompt>" [--flash] [--duration 5] [--resolution 720p] [--ratio 16:9] [--audio] [--first img] [--last img] [--ref img] [--out out] [--estimate] [--yes]
+node <this skill>/scripts/seedance.mjs "<prompt>" [--flash | --mini | --draft] [--duration 5] [--resolution 720p] [--ratio 16:9] [--audio] [--first img] [--last img] [--ref img] [--out out] [--estimate] [--yes]
 ```
 
 `scripts/keyframe.mjs` makes a still with Nano Banana 2.1 through the same key, for a first or last frame (see Keyframes).
@@ -18,11 +18,23 @@ node <this skill>/scripts/seedance.mjs "<prompt>" [--flash] [--duration 5] [--re
 Every run costs money from the user's HaryAI balance, so nothing is submitted until the user says yes.
 
 1. Run the same command with `--estimate`. It prints the model, length, size and an approximate price, and submits nothing.
-2. Ask the user. In Claude Code, use the AskUserQuestion tool: put the estimate line in the question, with the options "Generate", "Draft first with Flash 480p" (when the request isn't already Flash 480p) and "Cancel". Elsewhere, show the line and wait for a yes in text.
-3. On "Generate", run the command with `--yes`. On "Draft first", run the Flash 480p version with `--yes`, show it, then ask again before the final cut.
+2. Ask the user. In Claude Code, use the AskUserQuestion tool: put the estimate line in the question, with the options "Generate", "Draft first" (when the final should be 1080p; quote the draft's price too, from `--draft --estimate`) and "Cancel". Elsewhere, show the line and wait for a yes in text.
+3. On "Generate", run the command with `--yes`. On "Draft first", see Draft below.
 4. For more than one clip, estimate each, ask once with the total.
 
-Pick the cheapest setting that fits the request: `--flash` and `480p` for tries and drafts, the full model at `720p` or `1080p` for the final cut. Durations are 4 to 30 seconds; default 5. Vertical for phones: `--ratio 9:16`.
+Pick the cheapest setting that fits the request. Durations are 4 to 30 seconds (2.0 mini: 4 to 15); default 5. Vertical for phones: `--ratio 9:16`.
+
+- `--mini` (Seedance 2.0 mini, 480p or 720p) costs a fraction of the others: use it to try an idea, a prompt or a storyboard before paying for the look. Its result is a different model's take, not a preview of the final.
+- `--flash` (Seedance 2.5 Flash, 480p or 720p) for cheap clips that are good enough as they are.
+- The full model at `720p` or `1080p` for the final cut.
+
+## Draft: see the shots at 480p, then make the same video in 1080p
+
+Seedance 2.5 only (not Flash or mini). A draft is a 480p render at the 480p price; its final is the 1080p version of that draft, with the same shots, prompt, references, length and ratio. Use it when the user wants 1080p, so they approve the shots before paying the 1080p price.
+
+1. Run the request with `--draft --yes` (after the estimate and the user's yes). The script saves the 480p mp4 and prints the command for the final.
+2. Open the draft, show it and ask (AskUserQuestion in Claude Code), with the final's price from `node <this skill>/scripts/seedance.mjs --final <draft id> --estimate`: "Make the 1080p final", "Change the prompt and draft again", "Stop here".
+3. On "Make the 1080p final", run `node <this skill>/scripts/seedance.mjs --final <draft id> --yes`. Don't send the prompt or images again; the draft carries them. A draft can be finalised for 14 days. The final looks like the draft but isn't frame for frame the same.
 
 ## Keyframes: settle the look on a still first
 
@@ -35,6 +47,10 @@ node <this skill>/scripts/keyframe.mjs "<what the first frame shows>" --ratio 9:
 - Use the clip's ratio. `--ref` keeps a character or product from the user's photo, or edits it.
 - Open the image, show it, and ask (AskUserQuestion in Claude Code): "Use this frame", "Try again", "Skip the keyframe". Mention the price from `--estimate` the first time.
 - Then run the video with `--first <that image>`, and estimate and ask as above. A last frame works the same way with `--last`.
+
+## A series with the same characters
+
+Pass the same `--ref` images (one per character, or a character sheet) to every clip of the series, and name each character the same way in every prompt ("the man from reference image 1", "the woman from reference image 2"). For a scene between two people, give each one their own reference image and say who speaks each line.
 
 ## Several clips that continue
 
