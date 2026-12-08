@@ -12,10 +12,19 @@ Claude Code：
 
 ```sh
 git clone https://github.com/haryai-com/seedance-skill /tmp/seedance-skill
-cp -r /tmp/seedance-skill/seedance ~/.claude/skills/
+cp -r /tmp/seedance-skill/skills/seedance ~/.claude/skills/
 ```
 
-Codex：同样的做法，放进 `~/.codex/skills/`。其他能加载 skill 的 Agent（Cursor、Gemini CLI、OpenCode、Hermes Agent、OpenClaw 等）：放进它读取 skill 的文件夹，很多都读 `~/.agents/skills/`。
+Codex：同样的做法，放进 `~/.codex/skills/`。
+
+Gemini CLI（安装时会让你填 key）或 Antigravity：
+
+```sh
+gemini extensions install https://github.com/haryai-com/seedance-skill
+agy plugin install https://github.com/haryai-com/seedance-skill
+```
+
+其他能加载 skill 的 Agent（Cursor、OpenCode、Hermes Agent、OpenClaw 等）：把 `skills/seedance` 复制到它读取 skill 的目录，很多都读 `~/.agents/skills/`。
 
 然后把 key 交给它，key 在 [HaryAI 账户页](https://haryai.com/zh/dashboard?utm_source=github&utm_medium=readme&utm_campaign=seedance-skill) 复制。桌面应用不读 shell 配置文件里的 `export`，所以要把 key 存在 Agent 自己保存配置的地方，名字叫 `HARYAI_KEY`（Codex 是 `~/.codex/config.toml` 的 `[shell_environment_policy.set]`，Claude Code 是 `~/.claude/settings.json` 的 `env`），或者把 key 单独存成一个文本文件 `~/.haryai/key`（Windows 上是 `%USERPROFILE%\.haryai\key`，文件名后面不要带 `.txt`）。
 
@@ -55,4 +64,4 @@ node ~/.claude/skills/seedance/scripts/keyframe.mjs "城市街头穿黄色雨衣
 - [nano-banana-api](https://github.com/haryai-com/nano-banana-api)：用 OpenAI 图片接口或 Gemini 原生格式调 Nano Banana 2.1 和 2
 - 接口文档：[docs/video.md](https://haryai.com/docs/video.md)
 
-MIT 许可。价格截至 2026-12-07。
+MIT 许可。价格截至 2026-12-08。

@@ -1,0 +1,13 @@
+{
+  "name": "haryai-seedance",
+  "version": "1.0.0",
+  "description": "Make videos with Seedance 2.5 in plain words: text to video, first frame, reference images, sound and lip sync, 12% below the official price via HaryAI.",
+  "settings": [
+    {
+      "name": "HaryAI API key",
+      "description": "Your key from https://haryai.com/en/dashboard. The skill also reads it from ~/.haryai/key.",
+      "envVar": "HARYAI_KEY",
+      "sensitive": true
+    }
+  ]
+}

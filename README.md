@@ -12,10 +12,19 @@ Claude Code:
 
 ```sh
 git clone https://github.com/haryai-com/seedance-skill /tmp/seedance-skill
-cp -r /tmp/seedance-skill/seedance ~/.claude/skills/
+cp -r /tmp/seedance-skill/skills/seedance ~/.claude/skills/
 ```
 
-Codex: the same, into `~/.codex/skills/`. Other agents that load skills (Cursor, Gemini CLI, OpenCode, Hermes Agent, OpenClaw and others): into the folder they read skills from; many read `~/.agents/skills/`.
+Codex: the same, into `~/.codex/skills/`.
+
+Gemini CLI (asks for your key on install) or Antigravity:
+
+```sh
+gemini extensions install https://github.com/haryai-com/seedance-skill
+agy plugin install https://github.com/haryai-com/seedance-skill
+```
+
+Other agents that load skills (Cursor, OpenCode, Hermes Agent, OpenClaw and others): copy `skills/seedance` into the folder they read skills from; many read `~/.agents/skills/`.
 
 Then give it your key, from your [HaryAI account page](https://haryai.com/en/dashboard?utm_source=github&utm_medium=readme&utm_campaign=seedance-skill). Desktop apps don't read `export` lines in your shell profile, so keep it where your agent keeps its settings, as `HARYAI_KEY` (Codex: `[shell_environment_policy.set]` in `~/.codex/config.toml`; Claude Code: `env` in `~/.claude/settings.json`), or save the key alone in a text file at `~/.haryai/key` (on Windows `%USERPROFILE%\.haryai\key`, with no `.txt` at the end).
 
@@ -55,4 +64,4 @@ Paid from your HaryAI balance per second of video. Seedance 2.5 at 720p is $0.20
 - [nano-banana-api](https://github.com/haryai-com/nano-banana-api): Nano Banana 2.1 and 2 through the OpenAI images API or Gemini's own format
 - API reference: [docs/video.md](https://haryai.com/docs/video.md)
 
-MIT. Prices as of 2026-12-07.
+MIT. Prices as of 2026-12-08.

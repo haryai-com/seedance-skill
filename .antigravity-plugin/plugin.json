@@ -1,0 +1,26 @@
+{
+  "name": "haryai-seedance",
+  "displayName": "Seedance 2.5 by HaryAI",
+  "description": "Make videos with Seedance 2.5 in plain words: text to video, first frame, reference images, sound and lip sync, 12% below the official price via HaryAI.",
+  "version": "1.0.0",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "HaryAI (JustOG, Inc.)",
+    "url": "https://haryai.com"
+  },
+  "homepage": "https://haryai.com",
+  "license": "MIT",
+  "keywords": [
+    "seedance",
+    "seedance 2.5",
+    "video generation",
+    "text to video",
+    "image to video",
+    "ai video"
+  ],
+  "suggestedPrompts": [
+    "Make a 5 second vertical clip of a cat chasing a laser pointer, with sound",
+    "Make a 480p draft of this storyboard first",
+    "Turn this product photo into a 10 second ad clip"
+  ]
+}
